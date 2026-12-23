@@ -26,6 +26,17 @@
   base for the format, but native builds for every ABI of old devices, `armeabi-v7a` and possibly `x86`/`mips`). The decision is reversible: the decoder
   sits behind `FrameDecoder`.
 
+- **D9 The shared library is conditional on language-level cost** (owner, 2026-12-23): if making the code compatible with the old Java/Android level needs too
+  much change, **no `yaacc-libs` is filled**; `yaacc-code` and `yaasp` then keep their own copies, each at its own language level. The measurement
+  (`dependencies.md`) says the cost is small (four Java 9 calls, two Android fallbacks, a logger interface), so the plan stays on the library, but the
+  decision is taken on evidence: **gate G1** after task 4 (lint at `minSdk 19` clean on the extracted set): if the changes in the shared code are more than
+  local replacements, stop the extraction and copy instead. Until G1 the repository `yaacc-libs` stays empty. New code that is written for `yaasp` first
+  (the mDNS module, D10) is pure Java 8 and has no dependency on either repository, so it can live in either.
+- **D10 Own mDNS for Android 4.4** (owner, 2026-12-23: "if 4.4 needs an own implementation of mDNS then implement it"). Task 1b is implemented, in a
+  pure Java 8 module `mdns` of `yaasp` (no Android class; the `MulticastLock` and the choice of the network interface are in the app). Design: `mdns.md`.
+- **D11 License (owner, 2026-12-23): GPL 3 for `yaasp` and for the optional `yaacc-libs`.** BouncyCastle (MIT) and the platform classes are compatible; no
+  other third-party code is planned. `yaasp` has the GPL 3 text since the first commit; `yaacc-libs` gets it when it is filled (G1).
+
 ## Open points
 
 - **O1 Dependencies of the candidate packages on app classes** (the logger, `Yaacc`, preferences, `R`): not measured yet. It decides whether the extraction

@@ -1,0 +1,41 @@
+plugins {
+    id 'java-library'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Java 8 source and library level: the module must run on Android 4.4 with no desugaring (D9, D10). `release 8` rejects every newer JDK API.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+    options.encoding = 'UTF-8'
+}
+
+// Beyond the JDK level: classes that exist in Java 8 but not on Android 4.4 (API 19) without desugaring are not allowed in the sources.
+tasks.register('checkOldApi') {
+    group = 'verification'
+    description = 'Fails if the main sources use APIs that Android 4.4 does not have (java.util.function, streams, java.time, Optional, ...)'
+    def sources = fileTree('src/main/java') { include '**/*.java' }
+    inputs.files(sources)
+    doLast {
+        def banned = ~/(?m)^\s*import\s+(java\.util\.function\.|java\.util\.stream\.|java\.time\.|java\.util\.Optional|java\.util\.concurrent\.CompletableFuture|java\.util\.concurrent\.Flow|java\.util\.Base64)|\.(getOrDefault|computeIfAbsent|computeIfPresent|putIfAbsent|removeIf|forEach)\(/
+        def bad = []
+        sources.each { f ->
+            f.readLines().eachWithIndex { line, i ->
+                if (line =~ banned) bad << "${f.name}:${i + 1}: ${line.trim()}"
+            }
+        }
+        if (!bad.isEmpty()) throw new GradleException("APIs not available on Android 4.4:\n" + bad.join('\n'))
+    }
+}
+check.dependsOn 'checkOldApi'
+
+test {
+    useJUnit()
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}

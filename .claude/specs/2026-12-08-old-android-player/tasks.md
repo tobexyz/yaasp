@@ -1,10 +1,10 @@
 # Tasks (all open; the spec is an idea, owner, 2026-12-08)
 
 - [x] 1. Measure the dependencies of `sendspin/*` (player side) and `multiroom/*` on app classes (O1); list the interfaces needed. Read-only. Done 2026-12-23: see `dependencies.md` (92 files, three app classes outside the set).
-- [ ] 1b. Own mDNS for Android 4.4 (O3): `NsdManager` has no TXT attributes below API 21; decide a bundled library or our own responder, announce and read `_sendspin._tcp` / `_sendspin-server._tcp`, or fall back to entering the server address.
-- [ ] 2. Names are decided and the two repositories exist (D5, 2026-12-23); still to do: GPL 3, README, CI (JVM tests, lint with `minSdk 19`) in both.
+- [ ] 1b. Own mDNS (D10, `mdns.md`): module `mdns` of `yaasp`, pure Java 8, tests first (codec, service table, browser, advertiser, UDP transport), then the app glue (MulticastLock, interface choice) when the app module exists.
+- [ ] 2. (License decided: GPL 3 for both, D11.) Names are decided and the two repositories exist (D5, 2026-12-23); still to do: GPL 3, README, CI (JVM tests, lint with `minSdk 19`) in both.
 - [ ] 3. `yaacc-libs`: extract `multiroom` and `sendspin` with history; the interfaces of task 1; the tests move along; JVM tests green.
-- [ ] 4. `AudioTrackSink`: fallback for the old `AudioTrack` constructor below API 23 / 26; lint `NewApi` clean at `minSdk 19`.
+- [ ] 4. `AudioTrackSink`: fallback for the old `AudioTrack` constructor below API 23 / 26; lint `NewApi` clean at `minSdk 19`. **Gate G1 (D9):** then decide library or copies.
 - [ ] 5. **Software FLAC decoder** (D8, R6) in `yaacc-libs` `multiroom/codec`, as a `FrameDecoder` behind `DecoderFactory`. Tests first: round trip with the Java
   `FlacEncoder`, fixtures from the C++ encoder of the ESP core (and libFLAC if reachable), corrupt/truncated/random input (bounded fuzz), mutation checks on the Rice,
   LPC and stereo paths. Then the factory rule (platform decoder if there is one, else the software decoder), `SendspinCodecs.order` offers FLAC on every device,

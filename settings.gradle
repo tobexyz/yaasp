@@ -1,0 +1,3 @@
+rootProject.name = 'yaasp'
+// The Android app module is added when the app exists (it needs the Android SDK). The mdns module is pure Java 8 and builds anywhere.
+include 'mdns'
