@@ -1,7 +1,7 @@
 # Tasks (all open; the spec is an idea, owner, 2026-12-08)
 
 - [x] 1. Measure the dependencies of `sendspin/*` (player side) and `multiroom/*` on app classes (O1); list the interfaces needed. Read-only. Done 2026-12-23: see `dependencies.md` (92 files, three app classes outside the set).
-- [ ] 1b. Own mDNS (D10, `mdns.md`): module `mdns` of `yaasp`, pure Java 8, tests first (codec, service table, browser, advertiser, UDP transport), then the app glue (MulticastLock, interface choice) when the app module exists.
+- [~] 1b. Own mDNS (D10, `mdns.md`): module `mdns` of `yaasp`, pure Java 8, tests first. **Done:** codec, service cache, browser, advertiser (probing, rename, tie-break, announce, answer, goodbye), `Mdns` facade, `UdpTransport`, `ThreadScheduler`; 233 JVM tests, mutation-checked; interoperability with python-zeroconf both ways over real multicast (`mdns/interop/run.sh`, CI job). **Open:** the app glue (MulticastLock, interface and address choice, restart on a change of the address) when the app module exists; the test on a real 4.4 device (O6: port 5353 beside `mdnsd`).
 - [ ] 2. (License decided: GPL 3 for both, D11.) Names are decided and the two repositories exist (D5, 2026-12-23); still to do: GPL 3, README, CI (JVM tests, lint with `minSdk 19`) in both.
 - [ ] 3. `yaacc-libs`: extract `multiroom` and `sendspin` with history; the interfaces of task 1; the tests move along; JVM tests green.
 - [ ] 4. `AudioTrackSink`: fallback for the old `AudioTrack` constructor below API 23 / 26; lint `NewApi` clean at `minSdk 19`. **Gate G1 (D9):** then decide library or copies.

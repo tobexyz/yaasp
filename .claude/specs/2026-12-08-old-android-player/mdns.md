@@ -51,6 +51,23 @@ interface of the Wi-Fi, and the lifecycle (start after the Wi-Fi is up, stop bef
    Sendspin servers (Music Assistant, the ESP server, YAACC itself).
 6. Mutation checks on the schedule, the TTL arithmetic and the conflict rule.
 
+## Status (2026-12)
+
+Written test-first and mutation-checked: `DnsName`, `DnsRecord`, `DnsMessage` (codec), `ServiceCache`, `Browser`, `Advertiser`, `Mdns` (facade over a `Transport`),
+`UdpTransport` (real `MulticastSocket`), `ThreadScheduler`. 233 JVM tests, all with a fake clock and a fake network except the socket tests, which skip where the
+host has no multicast. The module is checked against Java 8 APIs by the `checkOldApi` Gradle task (no `java.util.function`, streams, `java.time`, `Optional`,
+`Base64`, and none of the Java 8 collection default methods).
+
+Interoperability, over real multicast sockets with python-zeroconf as the other side (`mdns/interop/run.sh`, a CI job): our service is found with port, TXT and
+address; a zeroconf service is found by us; the goodbyes are understood in both directions.
+
+Decisions taken while writing it: answers always go to the multicast group (also for questions with the unicast bit, allowed by RFC 6762 section 5.4); a record is
+not multicast again within a second; questions per query are capped at 12 so that a query never outgrows a packet; the tie-break of simultaneous probes compares the
+records per type; a conflict after the announcement leads to a new probe with the next name (`Name (2)`, host `phone-2`), at most 15 times.
+
+Not done on purpose: IPv6, the truncated-query rule (known answers that follow in a second packet), NSEC records for negative answers, a cache of other hosts'
+records beyond the browsed type.
+
 ## Open
 
 - Which network interface and address on a phone with mobile data and Wi-Fi both up: the Wi-Fi address given by the app, no guessing in the module.
