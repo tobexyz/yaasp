@@ -14,3 +14,16 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew :mdns:check --no-daemon
+  mdns-interop:
+    name: mdns interoperability (python-zeroconf, real multicast)
+    runs-on: ubuntu-24.04
+    continue-on-error: true # not blocking until it has proved stable on the runners
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :mdns:testClasses --no-daemon
+      - run: mdns/interop/run.sh
