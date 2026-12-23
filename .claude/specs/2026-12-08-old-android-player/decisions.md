@@ -36,6 +36,14 @@
   pure Java 8 module `mdns` of `yaasp` (no Android class; the `MulticastLock` and the choice of the network interface are in the app). Design: `mdns.md`.
 - **D11 License (owner, 2026-12-23): GPL 3 for `yaasp` and for the optional `yaacc-libs`.** BouncyCastle (MIT) and the platform classes are compatible; no
   other third-party code is planned. `yaasp` has the GPL 3 text since the first commit; `yaacc-libs` gets it when it is filled (G1).
+- **D12 Gate G1 passed: the library stays shared** (decided on evidence, 2026-12-23, under the owner's instruction to move on; the owner can still reverse it).
+  The extraction (task 3, 195 files with history) builds and tests alone at `minSdk 19`, Java 8: 106 + 498 JVM tests green (3 rig tests skip without Docker), Android lint
+  clean (`NewApi` is an error). What the old level cost in the shared code, all of it local and without a change of behaviour on a modern device:
+  `AudioTrackSink` (Builder from API 23, old constructor below, a write limited to the free room because `WRITE_NON_BLOCKING` needs API 23; the limit is the pure,
+  mutation-checked `WriteLimit`), `MediaCodecDecoder` (the by-type decoder and the buffer arrays below API 21), a library log `LibLog` instead of 3 uses of the app's logger,
+  and one constant moved. **Not found:** the four Java 9 collection calls of the measurement (they were in the app side, which stays out). Cost: about 300 lines, no
+  restructuring. `yaacc-libs` is therefore filled (branch `feat/extract-player-core`, `main` has README, GPL 3 text, `.gitignore`); `yaacc-code` freezes the moved packages
+  (task 9) until it uses the library.
 
 ## Open points
 
