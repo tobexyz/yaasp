@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /** One resource record of the types DNS-SD needs: A, AAAA, PTR, SRV and TXT. */
@@ -175,6 +176,45 @@ public final class DnsRecord {
             default:
                 return false;
         }
+    }
+
+    /**
+     * The order of two records of the same name for the tie-break of simultaneous probes (RFC 6762 section 8.2.1): by type, then by the data (an address byte by
+     * byte as unsigned numbers; a service by priority, weight, port and target; text strings one by one). Negative if this record is smaller.
+     */
+    int compareData(DnsRecord o) {
+        if (type != o.type) return type < o.type ? -1 : 1;
+        int c;
+        switch (type) {
+            case TYPE_A:
+            case TYPE_AAAA:
+                return compareBytes(address, o.address);
+            case TYPE_PTR:
+                return target.toString().toLowerCase(Locale.ROOT).compareTo(o.target.toString().toLowerCase(Locale.ROOT));
+            case TYPE_SRV:
+                if (priority != o.priority) return priority < o.priority ? -1 : 1;
+                if (weight != o.weight) return weight < o.weight ? -1 : 1;
+                if (port != o.port) return port < o.port ? -1 : 1;
+                c = target.toString().toLowerCase(Locale.ROOT).compareTo(o.target.toString().toLowerCase(Locale.ROOT));
+                return c < 0 ? -1 : c > 0 ? 1 : 0;
+            case TYPE_TXT:
+                for (int i = 0; i < Math.min(txt.size(), o.txt.size()); i++) {
+                    c = compareBytes(txt.get(i), o.txt.get(i));
+                    if (c != 0) return c;
+                }
+                return txt.size() < o.txt.size() ? -1 : txt.size() > o.txt.size() ? 1 : 0;
+            default:
+                return 0;
+        }
+    }
+
+    private static int compareBytes(byte[] a, byte[] b) {
+        for (int i = 0; i < Math.min(a.length, b.length); i++) {
+            int x = a[i] & 0xff;
+            int y = b[i] & 0xff;
+            if (x != y) return x < y ? -1 : 1;
+        }
+        return a.length < b.length ? -1 : a.length > b.length ? 1 : 0;
     }
 
     /** The same record with another TTL (a goodbye, a refresh). */
