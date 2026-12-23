@@ -1,0 +1,27 @@
+# Draft of the F-Droid build recipe (fdroiddata: metadata/de.yaacc.yaasp.yml). Not submitted: the owner decides when the app is ready for it.
+# The shared library is a git submodule, so F-Droid builds it from source (D4); no binary of our own comes from a Maven repository.
+Categories:
+  - Multimedia
+License: GPL-3.0-or-later
+AuthorName: tobexyz
+SourceCode: https://github.com/tobexyz/yaasp
+IssueTracker: https://github.com/tobexyz/yaasp/issues
+
+AutoName: yaasp
+
+RepoType: git
+Repo: https://github.com/tobexyz/yaasp.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    submodules: true
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1

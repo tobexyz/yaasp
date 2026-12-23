@@ -1,0 +1,12 @@
+yaasp (yet another Android Sendspin player) turns an Android device into a Sendspin player: a multi-room audio client that plays in sync with other players of the same server (for example Music Assistant). It is made to run on old devices, from Android 4.4, and on current ones.
+
+<b>What it does</b>
+• Plays the stream of a Sendspin server in sync with the other players (PCM, FLAC and, from Android 5, Opus).
+• Decodes FLAC itself where the device has no FLAC decoder, so the server can send half the data of PCM to every device.
+• Shows what the server sends: cover, title, artist and album, the colours of the server, and a music visualizer.
+• Announces itself on the network, so that a server finds it.
+• Pairing with a token or a code; servers without pairing are accepted only if you switch that on.
+
+<b>Notes</b>
+• Needs a Sendspin server in the same network.
+• The device keeps a notification while the player runs, and holds the Wi-Fi and the CPU awake only while it plays.

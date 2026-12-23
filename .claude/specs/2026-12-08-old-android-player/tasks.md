@@ -1,7 +1,7 @@
 # Tasks (all open; the spec is an idea, owner, 2026-12-08)
 
 - [x] 1. Measure the dependencies of `sendspin/*` (player side) and `multiroom/*` on app classes (O1); list the interfaces needed. Read-only. Done 2026-12-23: see `dependencies.md` (92 files, three app classes outside the set).
-- [~] 1b. Own mDNS (D10, `mdns.md`): module `mdns` of `yaasp`, pure Java 8, tests first. **Done:** codec, service cache, browser, advertiser (probing, rename, tie-break, announce, answer, goodbye), `Mdns` facade, `UdpTransport`, `ThreadScheduler`; 233 JVM tests, mutation-checked; interoperability with python-zeroconf both ways over real multicast (`mdns/interop/run.sh`, CI job). **Open:** the app glue (MulticastLock, interface and address choice, restart on a change of the address) when the app module exists; the test on a real 4.4 device (O6: port 5353 beside `mdnsd`).
+- [~] 1b. Own mDNS (D10, `mdns.md`): module `mdns` of `yaasp`, pure Java 8, tests first. **Done:** codec, service cache, browser, advertiser (probing, rename, tie-break, announce, answer, goodbye), `Mdns` facade, `UdpTransport`, `ThreadScheduler`; 233 JVM tests, mutation-checked; interoperability with python-zeroconf both ways over real multicast (`mdns/interop/run.sh`, CI job). **App glue done 2026-12-23** (`MdnsAdvert`: MulticastLock, interface and address choice, restart when the address changes). **Open:** the test on a real 4.4 device (O6: port 5353 beside `mdnsd`).
 - [x] 2. (License decided: GPL 3 for both, D11.) README, GPL 3 and CI exist in both (`yaasp`: mdns job; `yaacc-libs`: JVM tests and lint at `minSdk 19`, workflow written 2026-12-23; first run when pushed).
 - [x] 3. `yaacc-libs`: extract `multiroom` and `sendspin` with history; the interfaces of task 1; the tests move along; JVM tests green. Done 2026-12-23 (127 + 65 files, history kept; tests that need the app, the hub or Snapcast classes stay in `yaacc-code`; logger: `LibLog`).
 - [x] 4. `AudioTrackSink`: fallback for the old `AudioTrack` constructor below API 23 / 26; lint `NewApi` clean at `minSdk 19`. **Gate G1 (D9):** then decide library or copies. Done 2026-12-23: lint clean, G1 passed (D12).
@@ -13,7 +13,14 @@
   FLAC by default, so every device offers it. **Open:** the measurement on the slowest device (O7). On the build machine (JVM, `SoftwareFlacBenchmark`): 520 times real
   time (16 bit, 44.1 kHz) and 210 times (24 bit, 96 kHz) with the JIT; with the JIT off (`-Xint`, a worse case than any Dalvik with a JIT) 25 and 10 times real time,
   that is 4 and 10 % of one desktop core.
-- [ ] 6. `yaasp`: service with version gates, settings (name, codecs, unpaired switch), pairing by token, display screen; submodule of the library.
+- [x] 6. `yaasp`: service with version gates, settings (name, codecs, unpaired switch), pairing by token, display screen; submodule of the library. Done 2026-12-23 (first version, not yet run on a device):
+  module `app` (`de.yaacc.yaasp`, `minSdk 19`, `targetSdk 35`, plain framework `Activity`s, Holo/Material by version): `PlayerService` (foreground service, channel from API 26, service type
+  from API 29, wake and Wi-Fi lock only while a stream plays, listener on port 8928 or any free port), `MdnsAdvert` (own mDNS, `MulticastLock`, interface and address by the Wi-Fi address,
+  address checked every 10 s), `MainActivity` (player switch, name, PCM/FLAC/Opus (Opus from API 21), the four display roles, unpaired switch, token with copy and withdraw, code pairing
+  with the fixed code, paired servers with forget, status), `DisplayActivity` (cover, text, colours, visualizer; moved from YAACC without AndroidX), launcher icon, strings in en and de.
+  The library is the submodule `libs/yaacc-libs` (branch `feat/extract-player-core`); `InboundServer`, `SendspinSelf`, `SendspinServiceType`, `AddressFilter` were copied into it for this.
+  `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease` is green (lint: no issues; the release APK with R8 is 276 KB); the CI job `app` builds the
+  same and uploads the debug APK. The pure parts (`Advert`, `AddressChoice`, `DeviceCodecs`) have 16 JVM tests, mutation-checked (all mutants killed).
 - [ ] 7. Run on a modern phone first, then on the Android 6 and 4.4 devices (O2, O3, O5); write down the results.
 - [ ] 8. F-Droid metadata for the player (D4).
 - [ ] 9. Freeze rule and porting of fixes between `yaacc-code` and the library (D2); then the migration of YAACC to the library.
