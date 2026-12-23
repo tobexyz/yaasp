@@ -510,4 +510,27 @@ public class ServiceCacheTest {
         assertEquals(1, cache.services().size());
         assertEquals("L", kinds(cache.expire(20_000)));
     }
+
+    @Test
+    public void a_query_never_holds_more_than_the_allowed_number_of_questions_and_the_rest_comes_next() {
+        for (int i = 0; i < 30; i++) {
+            addAll(0, DnsRecord.ptr(TYPE, 4500, false, DnsName.of("N" + i + "._sendspin._tcp.local")));
+        }
+        assertEquals(ServiceCache.MAX_QUESTIONS, cache.questions(0).size());
+        int total = ServiceCache.MAX_QUESTIONS;
+        for (int i = 0; i < 10; i++) total += cache.questions(0).size(); // the ones that were not sent are not counted as asked
+        assertEquals(60, total);
+    }
+
+    @Test
+    public void a_refresh_stage_that_did_not_fit_in_the_query_is_kept_for_the_next_one() {
+        addAll(0, ptr(100), srv(4500, 80), a(4500, 7));
+        for (int i = 0; i < 30; i++) {
+            addAll(0, DnsRecord.ptr(TYPE, 4500, false, DnsName.of("N" + i + "._sendspin._tcp.local")));
+        }
+        cache.questions(0);
+        List<DnsMessage.Question> q = cache.questions(80_000);
+        assertEquals(ServiceCache.MAX_QUESTIONS, q.size());
+        assertTrue(qs(cache.questions(80_000)).contains("_sendspin._tcp.local/12") || qs(q).contains("_sendspin._tcp.local/12"));
+    }
 }

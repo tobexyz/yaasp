@@ -68,6 +68,8 @@ public final class ServiceCache {
     private static final int[] STAGES = {80, 85, 90, 95};
     private static final long ASK_GAP_MS = 1000;
     private static final int ASK_LIMIT = 3;
+    /** At most this many questions go into one query; the rest waits for the next one, so that a query never outgrows a packet. */
+    static final int MAX_QUESTIONS = 12;
 
     private static final class Entry {
         DnsRecord rec;
@@ -311,7 +313,7 @@ public final class ServiceCache {
             for (int i = 0; i < STAGES.length; i++) {
                 if (elapsed * 100 >= e.rec.ttl() * 1000L * STAGES[i]) reached = i + 1;
             }
-            if (reached > e.stage) {
+            if (reached > e.stage && out.size() < MAX_QUESTIONS) {
                 e.stage = reached;
                 ask(out, keys, e.rec.type() == DnsRecord.TYPE_PTR ? type : e.rec.name(), e.rec.type() == DnsRecord.TYPE_PTR ? DnsRecord.TYPE_PTR : e.rec.type());
             }
@@ -340,6 +342,7 @@ public final class ServiceCache {
     }
 
     private void askMissing(List<DnsMessage.Question> out, Set<String> keys, DnsName name, int type) {
+        if (out.size() >= MAX_QUESTIONS) return;
         String k = key(name, type);
         Asked a = asked.get(k);
         if (a != null && (a.count >= ASK_LIMIT || now - a.last < ASK_GAP_MS)) return;
