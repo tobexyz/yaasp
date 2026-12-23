@@ -1,0 +1,4 @@
+[submodule "libs/yaacc-libs"]
+	path = libs/yaacc-libs
+	url = https://github.com/tobexyz/yaacc-libs
+	branch = feat/extract-player-core

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 4.x: the Holo themes; from Android 5 (values-v21) the Material ones. No AndroidX. -->
+    <style name="AppTheme" parent="android:Theme.Holo.Light" />
+    <style name="DisplayTheme" parent="android:Theme.Holo.NoActionBar" />
+</resources>

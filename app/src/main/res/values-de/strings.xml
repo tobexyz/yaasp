@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">yaasp</string>
+    <string name="play_on_this_device">Auf diesem Gerät abspielen</string>
+    <string name="status_off">Der Player ist aus.</string>
+    <string name="status_starting">Der Player startet …</string>
+    <string name="status_waiting">%1$s wartet auf Port %2$d auf einen Server.</string>
+    <string name="playing">spielt</string>
+    <string name="name">Name</string>
+    <string name="save_name">Namen speichern</string>
+    <string name="name_saved">Der Name ist gespeichert.</string>
+    <string name="codecs">Audioformate</string>
+    <string name="codec_pcm">PCM (unkomprimiert)</string>
+    <string name="codec_flac">FLAC (halber Datenverkehr von PCM)</string>
+    <string name="codec_opus">Opus (kleinster Datenverkehr, verlustbehaftet)</string>
+    <string name="codecs_note">Der Server nimmt das erste Format, das er senden kann. Sind alle aus, wird PCM angeboten.</string>
+    <string name="display_roles">Was der Server auf diesem Gerät zeigen darf</string>
+    <string name="role_now_playing">Titel, Interpret und Album</string>
+    <string name="role_cover">Cover</string>
+    <string name="role_colors">Farben</string>
+    <string name="role_visualizer">Visualizer</string>
+    <string name="open_display">Anzeige öffnen</string>
+    <string name="pairing">Kopplung</string>
+    <string name="allow_unpaired">Server ohne Kopplung annehmen</string>
+    <string name="pairing_note">Einem Server, der mit diesem Player gekoppelt ist, wird vertraut. Ohne diesen Schalter muss ein Server erst gekoppelt werden.</string>
+    <string name="show_token">Kopplungs-Token anzeigen</string>
+    <string name="show_code">Mit einem Code koppeln</string>
+    <string name="token_title">Kopplungs-Token</string>
+    <string name="token_message">Gib dieses Token dem Server (es wird bei der Kopplung verbraucht).</string>
+    <string name="copy">Kopieren</string>
+    <string name="copied">Kopiert.</string>
+    <string name="withdraw">Zurückziehen</string>
+    <string name="token_withdrawn">Das Token gilt nicht mehr.</string>
+    <string name="code_title">Kopplungscode</string>
+    <string name="code_message">Das Kopplungsfenster ist fünf Minuten offen. Starte die Kopplung am Server; der feste Code dieses Players ist %1$s.</string>
+    <string name="paired_servers">Gekoppelte Server</string>
+    <string name="no_paired_servers">Noch keine.</string>
+    <string name="forget">Vergessen</string>
+    <string name="display_waiting">Warte auf den Server …</string>
+    <string name="display_no_server">Der Player läuft nicht.</string>
+    <string name="notification_channel">Player</string>
+    <string name="notification_title">yaasp-Player</string>
+    <string name="notification_waiting">Wartet auf einen Server</string>
+    <string name="notification_playing">Spielt für %1$s</string>
+    <string name="notification_stop">Stopp</string>
+</resources>

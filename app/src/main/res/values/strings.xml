@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">yaasp</string>
+    <string name="play_on_this_device">Play on this device</string>
+    <string name="status_off">The player is off.</string>
+    <string name="status_starting">The player is starting …</string>
+    <string name="status_waiting">%1$s is waiting for a server on port %2$d.</string>
+    <string name="playing">playing</string>
+    <string name="name">Name</string>
+    <string name="save_name">Save the name</string>
+    <string name="name_saved">The name is saved.</string>
+    <string name="codecs">Audio formats</string>
+    <string name="codec_pcm">PCM (uncompressed)</string>
+    <string name="codec_flac">FLAC (half the traffic of PCM)</string>
+    <string name="codec_opus">Opus (the least traffic, lossy)</string>
+    <string name="codecs_note">The server uses the first format it can send. If all are off, PCM is offered.</string>
+    <string name="display_roles">What the server may show on this device</string>
+    <string name="role_now_playing">Title, artist and album</string>
+    <string name="role_cover">Cover</string>
+    <string name="role_colors">Colours</string>
+    <string name="role_visualizer">Visualizer</string>
+    <string name="open_display">Open the display</string>
+    <string name="pairing">Pairing</string>
+    <string name="allow_unpaired">Accept servers without pairing</string>
+    <string name="pairing_note">A server that is paired with this player is trusted. Without this switch a server must be paired first.</string>
+    <string name="show_token">Show the pairing token</string>
+    <string name="show_code">Pair with a code</string>
+    <string name="token_title">Pairing token</string>
+    <string name="token_message">Give this token to the server (it is used up by the pairing).</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied.</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="token_withdrawn">The token no longer works.</string>
+    <string name="code_title">Pairing code</string>
+    <string name="code_message">The pairing window is open for five minutes. Start the pairing on the server; the fixed code of this player is %1$s.</string>
+    <string name="paired_servers">Paired servers</string>
+    <string name="no_paired_servers">None yet.</string>
+    <string name="forget">Forget</string>
+    <string name="display_waiting">Waiting for the server …</string>
+    <string name="display_no_server">The player is not running.</string>
+    <string name="notification_channel">Player</string>
+    <string name="notification_title">yaasp player</string>
+    <string name="notification_waiting">Waiting for a server</string>
+    <string name="notification_playing">Playing for %1$s</string>
+    <string name="notification_stop">Stop</string>
+</resources>
