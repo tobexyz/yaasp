@@ -43,7 +43,9 @@ decoder) for that stream.
   encoder of the hub (`FlacEncoder`, Java) and the C++ encoder of the ESP core give two independent producers for tests. The C++ decoder of the ESP core is
   the reference for the algorithm (it decodes what the speakers receive), not a code base to bind to.
 - **Cost.** FLAC decoding is cheap compared with encoding: one pass over the samples, integer arithmetic only. On a slow Dalvik device without JIT (4.4) it
-  has to be measured (O7); if it does not keep up, the player falls back to PCM (the codec order), so the worst case is the traffic of PCM.
+  has to be measured on the device (O7); if it does not keep up, the player falls back to PCM (the codec order), so the worst case is the traffic of PCM. Measured on the JVM
+  (2026-12-23, `SoftwareFlacBenchmark`): 25 times real time with the interpreter only (`-Xint`), 520 times with the JIT, for 16 bit 44.1 kHz stereo; so the decoder needs
+  a few percent of one core on a desktop. A 2012 phone core is slower by a factor of 10 to 20, which would still leave a margin at 44.1 kHz; the device run decides.
 - **Tests (first, before the decoder).** (1) Round trip: the Java `FlacEncoder` output decodes to the exact input, for mono and stereo, 16 and 24 bit, silence,
   full-scale noise, and sine waves, with all block sizes the encoder produces. (2) Fixtures made by the C++ encoder of the ESP core and, if reachable, by
   libFLAC (`flac` command line), stored as small binary files: the decoder must reproduce the source samples exactly. (3) CRC errors, truncated frames, wrong

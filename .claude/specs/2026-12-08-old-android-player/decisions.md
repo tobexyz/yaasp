@@ -53,5 +53,5 @@
 - **O3 mDNS on 4.4:** system `NsdManager` or a bundled library. **Result of the measurement (2026-12-23): `NsdManager` cannot set or read TXT attributes before API 21, so 4.4 needs its own mDNS** (task 1b).
 - **O4 QR scanner** on API 19 (`zxing-android-embedded`) or paste only.
 - **O5 Handshake time and CPU load** of the Java crypto on a slow device.
-- **O7 Speed of the software FLAC decoder** on the slowest device (4.4, Dalvik without JIT): does it keep up at 44.1 kHz stereo and at 48 kHz? Measure on the device; the fallback is PCM.
+- **O7 Speed of the software FLAC decoder** on the slowest device (4.4, Dalvik without JIT): does it keep up at 44.1 kHz stereo and at 48 kHz? Measure on the device; the fallback is PCM. **JVM measurement done (see design.md, Cost); the device run is part of task 7.**
 - **O6 Which devices** (models, CPU, RAM) and whether they have working Wi-Fi power management.

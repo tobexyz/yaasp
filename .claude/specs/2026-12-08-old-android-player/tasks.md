@@ -5,10 +5,14 @@
 - [x] 2. (License decided: GPL 3 for both, D11.) README, GPL 3 and CI exist in both (`yaasp`: mdns job; `yaacc-libs`: JVM tests and lint at `minSdk 19`, workflow written 2026-12-23; first run when pushed).
 - [x] 3. `yaacc-libs`: extract `multiroom` and `sendspin` with history; the interfaces of task 1; the tests move along; JVM tests green. Done 2026-12-23 (127 + 65 files, history kept; tests that need the app, the hub or Snapcast classes stay in `yaacc-code`; logger: `LibLog`).
 - [x] 4. `AudioTrackSink`: fallback for the old `AudioTrack` constructor below API 23 / 26; lint `NewApi` clean at `minSdk 19`. **Gate G1 (D9):** then decide library or copies. Done 2026-12-23: lint clean, G1 passed (D12).
-- [ ] 5. **Software FLAC decoder** (D8, R6) in `yaacc-libs` `multiroom/codec`, as a `FrameDecoder` behind `DecoderFactory`. Tests first: round trip with the Java
-  `FlacEncoder`, fixtures from the C++ encoder of the ESP core (and libFLAC if reachable), corrupt/truncated/random input (bounded fuzz), mutation checks on the Rice,
-  LPC and stereo paths. Then the factory rule (platform decoder if there is one, else the software decoder), `SendspinCodecs.order` offers FLAC on every device,
-  and the measurement on the slowest device (O7) with PCM as the fallback.
+- [~] 5. **Software FLAC decoder** (D8, R6) in `yaacc-libs` `multiroom/codec`, as a `FrameDecoder` behind `DecoderFactory`. **Done 2026-12-23:** `SoftwareFlacDecoder` (pure
+  Java 8; fixed, LPC, constant, verbatim; both Rice methods; all stereo modes; wasted bits; 16/24 bit, 1 to 8 channels; CRC-8 and CRC-16; resync after a bad frame with a work
+  budget), tested against 62 fixtures made by ffmpeg's encoder (each checked against the STREAMINFO MD5 and against ffmpeg's own decode), the hub's `FlacEncoder`
+  and an independent frame writer, with every single-bit flip and every truncation of frames refused, and fuzz; 81 + 9 mutants of the decoder and the factory rule
+  killed. `DefaultDecoderFactory`: platform decoder if there is one, else the software decoder (`softwareFlacFirst` forces it); `SendspinCodecs.order` already offers
+  FLAC by default, so every device offers it. **Open:** the measurement on the slowest device (O7). On the build machine (JVM, `SoftwareFlacBenchmark`): 520 times real
+  time (16 bit, 44.1 kHz) and 210 times (24 bit, 96 kHz) with the JIT; with the JIT off (`-Xint`, a worse case than any Dalvik with a JIT) 25 and 10 times real time,
+  that is 4 and 10 % of one desktop core.
 - [ ] 6. `yaasp`: service with version gates, settings (name, codecs, unpaired switch), pairing by token, display screen; submodule of the library.
 - [ ] 7. Run on a modern phone first, then on the Android 6 and 4.4 devices (O2, O3, O5); write down the results.
 - [ ] 8. F-Droid metadata for the player (D4).
