@@ -55,3 +55,14 @@
 - **O5 Handshake time and CPU load** of the Java crypto on a slow device.
 - **O7 Speed of the software FLAC decoder** on the slowest device (4.4, Dalvik without JIT): does it keep up at 44.1 kHz stereo and at 48 kHz? Measure on the device; the fallback is PCM. **JVM measurement done (see design.md, Cost); the device run is part of task 7.**
 - **O6 Which devices** (models, CPU, RAM) and whether they have working Wi-Fi power management.
+
+## D13 The rule between `yaacc-code` and the library until YAACC uses the library (2026-12-23)
+
+- **One direction of truth per package.** The packages `de.yaacc.multiroom.{engine,codec}` and `de.yaacc.sendspin.{secure,session,client,player,pairing,control}` exist twice: in `yaacc-code` (what ships) and in
+  `yaacc-libs` (what `yaasp` ships). A change to one of them in `yaacc-code` is ported to the library **in the same sitting**, as its own commit there ("ported from yaacc-code <sha>"), and the other way round
+  for a fix found in the library. The tests move with the change.
+- **Files that were copied** into the library without history (`InboundServer`, `SendspinSelf`, `SendspinServiceType`, `AddressFilter`; 2026-12-23, source `feat/sendspin-group-manager` acee2fd3) follow the same rule.
+- **Differences that stay on purpose:** the logger (`LibLog` in the library, `YaaccLogger` in YAACC), the old-Android fallbacks in `AudioTrackSink` and `MediaCodecDecoder`, the software FLAC decoder with
+  `DefaultDecoderFactory`, and the public setters of `SendspinPlayerRuntime`. A port keeps them.
+- **The end of the rule** is the migration: YAACC gets the library as a module (submodule or composite build), its own copies of the packages are deleted, `YaaccLogger` is plugged into `LibLog`, and
+  the tests of YAACC that need the app stay where they are. Not before the player has run stably on the devices (task 7).

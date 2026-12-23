@@ -22,6 +22,6 @@
   `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease` is green (lint: no issues; the release APK with R8 is 276 KB); the CI job `app` builds the
   same and uploads the debug APK. The pure parts (`Advert`, `AddressChoice`, `DeviceCodecs`) have 16 JVM tests, mutation-checked (all mutants killed).
 - [ ] 7. Run on a modern phone first, then on the Android 6 and 4.4 devices (O2, O3, O5); write down the results.
-- [ ] 8. F-Droid metadata for the player (D4).
-- [ ] 9. Freeze rule and porting of fixes between `yaacc-code` and the library (D2); then the migration of YAACC to the library.
+- [~] 8. F-Droid metadata for the player (D4). Done 2026-12-23: `fastlane/metadata/android` (en-US, de-DE, changelog 1), draft recipe `fdroid/de.yaacc.yaasp.yml` with `submodules: true`, notes in `fdroid/README.md`. **Open:** screenshots from a device, the tag, the submission to `fdroiddata` (owner).
+- [~] 9. Freeze rule and porting of fixes between `yaacc-code` and the library (D2); then the migration of YAACC to the library. Rule written 2026-12-23 (D13). **Open:** the migration (after the player runs stably on the devices).
 - [ ] 10. Snapcast module (D3).
