@@ -31,7 +31,7 @@
 - **O1 Dependencies of the candidate packages on app classes** (the logger, `Yaacc`, preferences, `R`): not measured yet. It decides whether the extraction
   is a few interfaces or a larger refactor. First task.
 - **O2 FLAC from the platform** is believed to start at API 27; check on the devices (no longer blocking: D8 gives FLAC everywhere). **Opus on API 21 and 22** likewise.
-- **O3 mDNS on 4.4:** system `NsdManager` or a bundled library.
+- **O3 mDNS on 4.4:** system `NsdManager` or a bundled library. **Result of the measurement (2026-12-23): `NsdManager` cannot set or read TXT attributes before API 21, so 4.4 needs its own mDNS** (task 1b).
 - **O4 QR scanner** on API 19 (`zxing-android-embedded`) or paste only.
 - **O5 Handshake time and CPU load** of the Java crypto on a slow device.
 - **O7 Speed of the software FLAC decoder** on the slowest device (4.4, Dalvik without JIT): does it keep up at 44.1 kHz stereo and at 48 kHz? Measure on the device; the fallback is PCM.

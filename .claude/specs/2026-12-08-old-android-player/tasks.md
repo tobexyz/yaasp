@@ -1,6 +1,7 @@
 # Tasks (all open; the spec is an idea, owner, 2026-12-08)
 
-- [ ] 1. Measure the dependencies of `sendspin/*` (player side) and `multiroom/*` on app classes (O1); list the interfaces needed. Read-only.
+- [x] 1. Measure the dependencies of `sendspin/*` (player side) and `multiroom/*` on app classes (O1); list the interfaces needed. Read-only. Done 2026-12-23: see `dependencies.md` (92 files, three app classes outside the set).
+- [ ] 1b. Own mDNS for Android 4.4 (O3): `NsdManager` has no TXT attributes below API 21; decide a bundled library or our own responder, announce and read `_sendspin._tcp` / `_sendspin-server._tcp`, or fall back to entering the server address.
 - [ ] 2. Names are decided and the two repositories exist (D5, 2026-12-23); still to do: GPL 3, README, CI (JVM tests, lint with `minSdk 19`) in both.
 - [ ] 3. `yaacc-libs`: extract `multiroom` and `sendspin` with history; the interfaces of task 1; the tests move along; JVM tests green.
 - [ ] 4. `AudioTrackSink`: fallback for the old `AudioTrack` constructor below API 23 / 26; lint `NewApi` clean at `minSdk 19`.

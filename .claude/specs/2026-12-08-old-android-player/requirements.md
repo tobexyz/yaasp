@@ -8,8 +8,8 @@ from running anything on an old device.
 The owner has old Android devices (Android 4.4 and Android 6) and wants to use them as Sendspin players. YAACC cannot run there: its `minSdkVersion` is 27
 (Android 8.1) and it uses current AndroidX and Material.
 
-- R1 One APK, `minSdk 19`, that runs on Android 4.4 (API 19), Android 6 (API 23) and newer, as a Sendspin **player** (speaker role) with the display
-  roles where the device can show them.
+- R1 One APK, `minSdk 19`, that runs on Android 4.4 (API 19), Android 6 (API 23) and newer, as a **full-featured Sendspin client with the roles `player` (audio),
+  display (artwork and metadata), colour and visualizer** (owner, 2026-12-23), as far as the device can show them.
 - R2 The protocol, the crypto, the pairing, the audio engine and the codecs are **not written a second time**: they come from a shared library.
 - R3 The shared library lives in a **new repository** (`yaacc-libs`, created); the player is a **second new repository** (`yaasp`, created: "yet another Android Sendspin player") that references it. YAACC keeps its own copy of the code
   at first and migrates to the library only after the player works stably (D2).
