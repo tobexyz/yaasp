@@ -92,6 +92,15 @@ public final class MainActivity extends Activity {
             }
         });
         column.addView(player, wrap());
+        check(column, R.string.start_with_device, BootStart.KEY, BootStart.DEFAULT, new Runnable() {
+            @Override
+            public void run() {
+                BootStart.apply(MainActivity.this); // the receiver of the start of the device is on only while the setting is
+            }
+        });
+        if (BootStart.mediaServiceRefusedAtBoot(Build.VERSION.SDK_INT)) {
+            text(column, getString(R.string.start_with_device_note), 12f);
+        }
 
         heading(column, R.string.name);
         final EditText name = new EditText(this);
@@ -399,6 +408,11 @@ public final class MainActivity extends Activity {
 
     /** A switch that is kept as a preference (the player reads the codecs and the roles when a server connects). */
     private void check(ViewGroup parent, int label, final String key, boolean defaultValue) {
+        check(parent, label, key, defaultValue, null);
+    }
+
+    /** A switch that is kept as a preference; {@code after} (if not null) runs when it is changed. */
+    private void check(ViewGroup parent, int label, final String key, boolean defaultValue, final Runnable after) {
         final SharedPreferences prefs = Prefs.of(this);
         CheckBox box = new CheckBox(this);
         box.setText(label);
@@ -407,6 +421,9 @@ public final class MainActivity extends Activity {
             @Override
             public void onCheckedChanged(CompoundButton button, boolean checked) {
                 prefs.edit().putBoolean(key, checked).apply();
+                if (after != null) {
+                    after.run();
+                }
             }
         });
         parent.addView(box, wrap());

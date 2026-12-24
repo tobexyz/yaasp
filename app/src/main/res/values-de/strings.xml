@@ -49,4 +49,8 @@
     <string name="code_shown_qr">Oder lass den Server diesen QR-Code scannen:</string>
     <string name="code_static">Fester Code dieses Players: %1$s</string>
     <string name="code_waiting">Gerade koppelt kein Server. Starte die Kopplung mit Code im Server, dann erscheint der Code hier.</string>
+    <string name="start_with_device">Player beim Start des Geräts starten</string>
+    <string name="start_with_device_note">Ab Android 15 erlaubt das System nicht, dass eine App beim Start des Geräts einen Mediendienst startet. Der Player zeigt dann eine Benachrichtigung: Tippe darauf, um den Player zu starten.</string>
+    <string name="notification_start_title">Der Player läuft nicht</string>
+    <string name="notification_start_text">Tippen, um den Player zu starten.</string>
 </resources>

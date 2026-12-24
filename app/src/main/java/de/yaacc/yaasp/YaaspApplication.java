@@ -52,6 +52,7 @@ public final class YaaspApplication extends MultiDexApplication {
             }
         });
         Prefs.ensureDefaults(this);
+        BootStart.apply(this);
         PlayerService.sync(this);
     }
 }
