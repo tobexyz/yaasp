@@ -109,15 +109,7 @@ public final class PlayerService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (!startForegroundNow()) { // a service started as a foreground service must post its notification at once
-            askForStart();
-            stopSelf();
-            return START_NOT_STICKY;
-        }
-        NotificationManager started = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (started != null) {
-            started.cancel(NOTIFICATION_ID + 1); // the request to start is answered
-        }
+        startForegroundNow(); // a service started as a foreground service must post its notification at once
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
             Prefs.of(this).edit().putBoolean(SendspinSettings.KEY_PLAYER, false).apply();
             stopSelf();
@@ -395,44 +387,13 @@ public final class PlayerService extends Service {
                 .build();
     }
 
-    /** @return false if the system refused the foreground service (Android 12 and later: not allowed from the background, from 15 not at boot) */
-    private boolean startForegroundNow() {
+    private void startForegroundNow() {
         Notification notification = notification(host);
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
-            } else {
-                startForeground(NOTIFICATION_ID, notification);
-            }
-            return true;
-        } catch (RuntimeException refused) { // ForegroundServiceStartNotAllowedException and ForegroundServiceTypeNotAllowedException (API 31+)
-            LibLog.w("PlayerService", "the system refused the foreground service: " + refused.getClass().getSimpleName());
-            return false;
-        }
-    }
-
-    /** The service could not run as a foreground service: one notification that the user taps to open the app, which starts the player. */
-    @SuppressWarnings("deprecation") // Notification.Builder(Context) is the builder below API 26
-    private void askForStart() {
-        NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (manager == null) {
-            return;
-        }
-        PendingIntent open = PendingIntent.getActivity(this, 2, new Intent(this, MainActivity.class),
-                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0));
-        Notification.Builder builder;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            ensureChannel();
-            builder = new Notification.Builder(this, CHANNEL_ID);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
         } else {
-            builder = new Notification.Builder(this);
+            startForeground(NOTIFICATION_ID, notification);
         }
-        manager.notify(NOTIFICATION_ID + 1, builder.setSmallIcon(android.R.drawable.ic_media_play)
-                .setContentTitle(getString(R.string.notification_start_title))
-                .setContentText(getString(R.string.notification_start_text))
-                .setContentIntent(open)
-                .setAutoCancel(true)
-                .build());
     }
 
     /** The locks are held only while a stream plays: no timeout, because a stream has no length; they are released when it ends. */

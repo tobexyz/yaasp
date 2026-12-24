@@ -50,7 +50,4 @@
     <string name="code_static">Fixed code of this player: %1$s</string>
     <string name="code_waiting">No server is pairing right now. Start the pairing with a code in the server, then the code appears here.</string>
     <string name="start_with_device">Start the player when the device starts</string>
-    <string name="start_with_device_note">From Android 15 the system does not let an app start a media service while the device starts. The player then shows a notification: tap it to start the player.</string>
-    <string name="notification_start_title">The player is not running</string>
-    <string name="notification_start_text">Tap to start the player.</string>
 </resources>

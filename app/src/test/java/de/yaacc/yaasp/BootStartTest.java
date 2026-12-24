@@ -59,12 +59,4 @@ public class BootStartTest {
         assertFalse(BootStart.DEFAULT);
         assertEquals("yaasp_start_on_boot", BootStart.KEY);
     }
-
-    @Test
-    public void the_system_stops_media_services_at_boot_from_android_15() {
-        assertFalse(BootStart.mediaServiceRefusedAtBoot(30));
-        assertFalse(BootStart.mediaServiceRefusedAtBoot(34));
-        assertTrue(BootStart.mediaServiceRefusedAtBoot(35));
-        assertTrue(BootStart.mediaServiceRefusedAtBoot(36));
-    }
 }

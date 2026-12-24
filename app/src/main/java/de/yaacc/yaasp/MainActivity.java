@@ -98,9 +98,6 @@ public final class MainActivity extends Activity {
                 BootStart.apply(MainActivity.this); // the receiver of the start of the device is on only while the setting is
             }
         });
-        if (BootStart.mediaServiceRefusedAtBoot(Build.VERSION.SDK_INT)) {
-            text(column, getString(R.string.start_with_device_note), 12f);
-        }
 
         heading(column, R.string.name);
         final EditText name = new EditText(this);

@@ -43,14 +43,6 @@ final class BootStart {
                 || "android.intent.action.MY_PACKAGE_REPLACED".equals(action);
     }
 
-    /**
-     * From Android 15 (API 35) the system does not allow a foreground service of the type media playback to be started from the broadcast of the
-     * start of the device. The player then asks the user to start it with one tap (a notification).
-     */
-    static boolean mediaServiceRefusedAtBoot(int sdk) {
-        return sdk >= 35;
-    }
-
     static boolean isOn(Context context) {
         return Prefs.of(context).getBoolean(KEY, DEFAULT);
     }
