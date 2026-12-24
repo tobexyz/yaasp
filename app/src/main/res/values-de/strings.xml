@@ -26,13 +26,12 @@
     <string name="show_token">Kopplungs-Token anzeigen</string>
     <string name="show_code">Mit einem Code koppeln</string>
     <string name="token_title">Kopplungs-Token</string>
-    <string name="token_message">Gib dieses Token dem Server (es wird bei der Kopplung verbraucht).</string>
     <string name="copy">Kopieren</string>
     <string name="copied">Kopiert.</string>
     <string name="withdraw">Zurückziehen</string>
     <string name="token_withdrawn">Das Token gilt nicht mehr.</string>
     <string name="code_title">Kopplungscode</string>
-    <string name="code_message">Das Kopplungsfenster ist fünf Minuten offen. Starte die Kopplung am Server; der feste Code dieses Players ist %1$s.</string>
+    <string name="code_message">Das Kopplungsfenster ist fünf Minuten offen. Starte die Kopplung am Server.</string>
     <string name="paired_servers">Gekoppelte Server</string>
     <string name="no_paired_servers">Noch keine.</string>
     <string name="forget">Vergessen</string>
@@ -43,4 +42,11 @@
     <string name="notification_waiting">Wartet auf einen Server</string>
     <string name="notification_playing">Spielt für %1$s</string>
     <string name="notification_stop">Stopp</string>
+    <string name="token_qr_message">Lass den Server diesen QR-Code scannen oder kopiere das Token darunter (es wird bei der Kopplung verbraucht).</string>
+    <string name="code_open_status">Kopplungsfenster offen, noch %1$s</string>
+    <string name="code_closed_status">Kopplungsfenster geschlossen</string>
+    <string name="code_shown">Gib diesen Code im Server ein: %1$s</string>
+    <string name="code_shown_qr">Oder lass den Server diesen QR-Code scannen:</string>
+    <string name="code_static">Fester Code dieses Players: %1$s</string>
+    <string name="code_waiting">Gerade koppelt kein Server. Starte die Kopplung mit Code im Server, dann erscheint der Code hier.</string>
 </resources>

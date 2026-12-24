@@ -26,13 +26,12 @@
     <string name="show_token">Show the pairing token</string>
     <string name="show_code">Pair with a code</string>
     <string name="token_title">Pairing token</string>
-    <string name="token_message">Give this token to the server (it is used up by the pairing).</string>
     <string name="copy">Copy</string>
     <string name="copied">Copied.</string>
     <string name="withdraw">Withdraw</string>
     <string name="token_withdrawn">The token no longer works.</string>
     <string name="code_title">Pairing code</string>
-    <string name="code_message">The pairing window is open for five minutes. Start the pairing on the server; the fixed code of this player is %1$s.</string>
+    <string name="code_message">The pairing window is open for five minutes. Start the pairing on the server.</string>
     <string name="paired_servers">Paired servers</string>
     <string name="no_paired_servers">None yet.</string>
     <string name="forget">Forget</string>
@@ -43,4 +42,11 @@
     <string name="notification_waiting">Waiting for a server</string>
     <string name="notification_playing">Playing for %1$s</string>
     <string name="notification_stop">Stop</string>
+    <string name="token_qr_message">Let the server scan this QR code, or copy the token below (it is used up by the pairing).</string>
+    <string name="code_open_status">Pairing window open, %1$s left</string>
+    <string name="code_closed_status">Pairing window closed</string>
+    <string name="code_shown">Enter this code in the server: %1$s</string>
+    <string name="code_shown_qr">Or let the server scan this QR code:</string>
+    <string name="code_static">Fixed code of this player: %1$s</string>
+    <string name="code_waiting">No server is pairing right now. Start the pairing with a code in the server, then the code appears here.</string>
 </resources>

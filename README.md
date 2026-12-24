@@ -27,3 +27,9 @@ export ANDROID_HOME=...   # the Android SDK (platform 35)
 The APK is in `app/build/outputs/apk/debug/`. `minSdk 19`, Java 8 source level with core library desugaring.
 
 Licensed under the GNU General Public License v3.
+
+## Third-party code
+
+- `com.google.zxing:core` (Apache License 2.0, <https://github.com/zxing/zxing>) draws the QR code of the pairing token.
+- `androidx.multidex:multidex` (Apache License 2.0) loads the second dex file on Android 4.4.
+- BouncyCastle (`bcprov`, MIT licence) comes with the shared library (cryptography of the pairing).

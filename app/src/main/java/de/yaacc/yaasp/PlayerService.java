@@ -282,10 +282,11 @@ public final class PlayerService extends Service {
 
     private SendspinPlayerHost.Engine openEngine(OffsetSource offsets, MicroClock clock) {
         AudioTrackSink sink = new AudioTrackSink(clock);
+        // FLAC is always decoded by our own decoder (tested against the reference files); the platform decoders of FLAC differ from device to device
         // a Sendspin server fills the buffer the player announced and stamps the chunks with the time they are heard: the engine takes
         // chunks up to 30 s ahead
         ClientEngine engine = new ClientEngine(new ClientEngineConfig().smoothCorrections(true).chunkAhead(30_000, 4096), sink,
-                new DefaultDecoderFactory(new AndroidDecoderFactory()), offsets, clock);
+                new DefaultDecoderFactory(new AndroidDecoderFactory(), true), offsets, clock);
         final EngineHost engineHost = new EngineHost(engine, new ClientEngineConfig().getTickMs(), new java.util.concurrent.ThreadFactory() {
             @Override
             public Thread newThread(final Runnable runnable) {

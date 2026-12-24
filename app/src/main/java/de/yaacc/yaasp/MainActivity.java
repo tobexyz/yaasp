@@ -26,6 +26,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -37,15 +38,19 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import de.yaacc.sendspin.SendspinSettings;
+import de.yaacc.sendspin.player.ClientCodePairing;
 import de.yaacc.sendspin.player.SendspinPlayerHost;
 import de.yaacc.sendspin.player.SendspinPlayerRuntime;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The one screen of the app: the switch of the player, its name, the codecs, the roles of the display, the pairing (the token, the code,
@@ -243,15 +248,22 @@ public final class MainActivity extends Activity {
     private void showToken() {
         final Credentials credentials = Credentials.of(this);
         final String token = credentials.pairings().token(credentials.identity());
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad, pad, pad);
+        box.addView(qrView(token), centered());
         TextView view = new TextView(this);
         view.setText(token);
         view.setTextIsSelectable(true);
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
-        view.setPadding(pad, pad, pad, pad);
+        view.setPadding(0, pad, 0, 0);
+        box.addView(view, wrap());
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
         new AlertDialog.Builder(this)
                 .setTitle(R.string.token_title)
-                .setMessage(R.string.token_message)
-                .setView(view)
+                .setMessage(R.string.token_qr_message)
+                .setView(scroll)
                 .setPositiveButton(R.string.copy, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
@@ -269,19 +281,92 @@ public final class MainActivity extends Activity {
                 .show();
     }
 
+    /** The pairing by code: opens the window and shows, live, what a server that pairs asks for (digits, or a QR code) and the fixed code. */
     private void showCode() {
-        Credentials credentials = Credentials.of(this);
+        final Credentials credentials = Credentials.of(this);
         SendspinPlayerHost host = SendspinPlayerRuntime.host();
         if (host != null) {
             host.openPairingWindow(); // the operator's gesture: the window is open for five minutes
         } else {
             credentials.codePairing().window().open();
         }
-        new AlertDialog.Builder(this)
+        final ClientCodePairing pairing = credentials.codePairing();
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        final LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, pad, pad, pad);
+        final TextView status = new TextView(this);
+        final TextView shown = new TextView(this);
+        final FrameLayout qrHolder = new FrameLayout(this);
+        TextView fixed = new TextView(this);
+        fixed.setText(getString(R.string.code_static, credentials.staticCode(this)));
+        box.addView(status, wrap());
+        box.addView(shown, wrap());
+        box.addView(qrHolder, centered());
+        box.addView(fixed, wrap());
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
+        final String[] drawn = new String[1];
+        final Handler handler = new Handler(Looper.getMainLooper());
+        final Runnable refresh = new Runnable() {
+            @Override
+            public void run() {
+                boolean open = pairing.window().isOpen();
+                long left = pairing.window().remainingMillis();
+                status.setText(open ? getString(R.string.code_open_status, String.format(Locale.ROOT, "%d:%02d", left / 60000, (left / 1000) % 60))
+                        : getString(R.string.code_closed_status));
+                ClientCodePairing.Shown code = pairing.shown();
+                shown.setTextSize(code == null ? 14f : 24f);
+                if (code == null) {
+                    shown.setText(open ? getString(R.string.code_waiting) : "");
+                    qrHolder.removeAllViews();
+                    drawn[0] = null;
+                } else {
+                    shown.setText(code.digits == null ? getString(R.string.code_shown_qr) : getString(R.string.code_shown, code.digits));
+                    if (code.qrToken != null && !code.qrToken.equals(drawn[0])) {
+                        qrHolder.removeAllViews();
+                        qrHolder.addView(qrView(code.qrToken));
+                        drawn[0] = code.qrToken;
+                    } else if (code.qrToken == null) {
+                        qrHolder.removeAllViews();
+                        drawn[0] = null;
+                    }
+                }
+                handler.postDelayed(this, 1000L);
+            }
+        };
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.code_title)
-                .setMessage(getString(R.string.code_message, credentials.staticCode(this)))
+                .setMessage(R.string.code_message)
+                .setView(scroll)
                 .setPositiveButton(android.R.string.ok, null)
-                .show();
+                .create();
+        dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override
+            public void onDismiss(DialogInterface d) {
+                handler.removeCallbacks(refresh);
+            }
+        });
+        dialog.show();
+        refresh.run();
+    }
+
+    /** The QR code of the text as a picture of about 240 dp (the scale is a whole number of pixels per module, so that the code stays sharp). */
+    private ImageView qrView(String text) {
+        boolean[][] modules = QrCodes.modules(text);
+        int target = (int) (240 * getResources().getDisplayMetrics().density);
+        int scale = Math.max(1, target / QrCodes.sizeOf(modules.length, 1));
+        int side = QrCodes.sizeOf(modules.length, scale);
+        ImageView view = new ImageView(this);
+        view.setImageBitmap(Bitmap.createBitmap(QrCodes.pixels(modules, scale), side, side, Bitmap.Config.ARGB_8888));
+        view.setContentDescription(text);
+        return view;
+    }
+
+    private static LinearLayout.LayoutParams centered() {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+        return params;
     }
 
     private void copy(String text) {
