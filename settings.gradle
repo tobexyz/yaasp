@@ -18,6 +18,11 @@ rootProject.name = 'yaasp'
 
 // mdns is pure Java and builds anywhere; the app and the shared library need the Android SDK (ANDROID_HOME or local.properties).
 include 'mdns'
+if (!file('libs/yaacc-libs/sendspin/build.gradle').exists()) {
+    // without this check Gradle only says "No variants exist" for :sendspin and :multiroom
+    throw new GradleException("The shared library is missing: libs/yaacc-libs is empty. Run 'git submodule update --init' " +
+            "(or clone with 'git clone --recurse-submodules') and build again.")
+}
 include ':app', ':multiroom', ':sendspin'
 // the shared library comes as a git submodule (D4: sources only, so that F-Droid builds it from source): git submodule update --init
 project(':multiroom').projectDir = file('libs/yaacc-libs/multiroom')
