@@ -50,4 +50,6 @@
     <string name="code_static">Fester Code dieses Players: %1$s</string>
     <string name="code_waiting">Gerade koppelt kein Server. Starte die Kopplung mit Code im Server, dann erscheint der Code hier.</string>
     <string name="start_with_device">Player beim Start des Geräts starten</string>
+    <string name="keep_wifi">WLAN wach halten</string>
+    <string name="keep_wifi_note">Alte Geräte schicken ein untätiges WLAN schlafen: Der Server verliert dann den Player und findet ihn nicht wieder. Wach halten kostet etwas Akku.</string>
 </resources>

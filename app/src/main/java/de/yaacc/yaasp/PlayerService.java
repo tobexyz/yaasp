@@ -59,7 +59,7 @@ import java.net.InetAddress;
 
 /**
  * The player: a foreground service that listens on port 8928 (path {@code /sendspin}), announces itself as {@code _sendspin._tcp} and
- * hands every server that connects to a {@link SendspinPlayerHost}. The wake lock and the Wi-Fi lock are held only while a stream plays.
+ * hands every server that connects to a {@link SendspinPlayerHost}. The wake lock is held only while a stream plays, the Wi-Fi lock (by default) while the service runs, see {@link LockPolicy}.
  * Only addresses of the local network are accepted. Version gates: the notification channel from API 26, the foreground service type from
  * API 29, {@code startForegroundService} from API 26.
  */
@@ -190,6 +190,8 @@ public final class PlayerService extends Service {
             public void onSharedPreferenceChanged(SharedPreferences changed, String key) {
                 if (SendspinSettings.isDisplayRoleKey(key)) {
                     started.displayRolesChanged();
+                } else if (LockPolicy.KEEP_WIFI_KEY.equals(key)) {
+                    refresh(); // takes or drops the Wi-Fi lock at once
                 }
             }
         };
@@ -396,11 +398,14 @@ public final class PlayerService extends Service {
         }
     }
 
-    /** The locks are held only while a stream plays: no timeout, because a stream has no length; they are released when it ends. */
+    /**
+     * The locks as {@link LockPolicy} says: the wake lock only while a stream plays, the Wi-Fi lock also while the service waits if the setting
+     * asks for it. No timeout, because a stream has no length; they are released when the policy no longer wants them.
+     */
     @android.annotation.SuppressLint("WakelockTimeout")
     private synchronized void updateLocks(boolean playing) {
         try {
-            if (playing) {
+            if (LockPolicy.wakeLockWanted(playing)) {
                 if (wakeLock == null) {
                     PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
                     if (power != null) {
@@ -409,6 +414,14 @@ public final class PlayerService extends Service {
                         wakeLock.acquire();
                     }
                 }
+            } else if (wakeLock != null) {
+                if (wakeLock.isHeld()) {
+                    wakeLock.release();
+                }
+                wakeLock = null;
+            }
+            boolean keepWifi = Prefs.of(this).getBoolean(LockPolicy.KEEP_WIFI_KEY, LockPolicy.KEEP_WIFI_DEFAULT);
+            if (LockPolicy.wifiLockWanted(keepWifi, playing)) {
                 if (wifiLock == null) {
                     WifiManager wifi = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
                     if (wifi != null) {
@@ -417,8 +430,11 @@ public final class PlayerService extends Service {
                         wifiLock.acquire();
                     }
                 }
-            } else {
-                releaseLocks();
+            } else if (wifiLock != null) {
+                if (wifiLock.isHeld()) {
+                    wifiLock.release();
+                }
+                wifiLock = null;
             }
         } catch (RuntimeException e) {
             LibLog.d("PlayerService", "locks: " + e.getClass().getSimpleName());

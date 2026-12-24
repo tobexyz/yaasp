@@ -50,4 +50,6 @@
     <string name="code_static">Fixed code of this player: %1$s</string>
     <string name="code_waiting">No server is pairing right now. Start the pairing with a code in the server, then the code appears here.</string>
     <string name="start_with_device">Start the player when the device starts</string>
+    <string name="keep_wifi">Keep the Wi-Fi awake</string>
+    <string name="keep_wifi_note">Old devices put an idle Wi-Fi to sleep: the server then loses the player and cannot find it again. Keeping it awake uses some battery.</string>
 </resources>

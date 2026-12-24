@@ -99,6 +99,9 @@ public final class MainActivity extends Activity {
             }
         });
 
+        check(column, R.string.keep_wifi, LockPolicy.KEEP_WIFI_KEY, LockPolicy.KEEP_WIFI_DEFAULT); // the service listens to it
+        text(column, getString(R.string.keep_wifi_note), 12f);
+
         heading(column, R.string.name);
         final EditText name = new EditText(this);
         name.setSingleLine(true);
