@@ -18,8 +18,10 @@ rootProject.name = 'yaasp'
 
 // mdns is pure Java and builds anywhere; the app and the shared library need the Android SDK (ANDROID_HOME or local.properties).
 include 'mdns'
-if (!file('libs/yaacc-libs/sendspin/build.gradle').exists()) {
-    // without this check Gradle only says "No variants exist" for :sendspin and :multiroom
+// The pure Java module builds without the submodule (CI does that); everything else, and an IDE sync, needs it. Without this check Gradle
+// only says "No variants exist" for :sendspin and :multiroom.
+boolean onlyMdns = !gradle.startParameter.taskNames.isEmpty() && gradle.startParameter.taskNames.every { it.startsWith(':mdns:') || it.startsWith('mdns:') }
+if (!onlyMdns && !file('libs/yaacc-libs/sendspin/build.gradle').exists()) {
     throw new GradleException("The shared library is missing: libs/yaacc-libs is empty. Run 'git submodule update --init' " +
             "(or clone with 'git clone --recurse-submodules') and build again.")
 }
