@@ -58,6 +58,15 @@ public class AdvertTest {
     }
 
     @Test
+    public void a_player_without_a_name_is_called_yaasp_and_the_model() {
+        assertEquals("yaasp Nexus 5", Advert.defaultName("Nexus 5"));
+        assertEquals("yaasp Nexus 5", Advert.defaultName("  Nexus 5 "));
+        assertEquals("yaasp", Advert.defaultName(""));
+        assertEquals("yaasp", Advert.defaultName("   "));
+        assertEquals("yaasp", Advert.defaultName(null));
+    }
+
+    @Test
     public void the_txt_records_are_path_name_and_the_id() {
         List<String> txt = Advert.txt("/sendspin", "Kitchen", "idid");
         assertEquals(3, txt.size());

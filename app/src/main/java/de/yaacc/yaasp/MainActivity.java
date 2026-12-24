@@ -92,7 +92,7 @@ public final class MainActivity extends Activity {
         final EditText name = new EditText(this);
         name.setSingleLine(true);
         name.setInputType(InputType.TYPE_CLASS_TEXT);
-        name.setHint(SendspinSettings.DEFAULT_CLIENT_NAME);
+        name.setHint(Advert.defaultName(Build.MODEL));
         name.setText(prefs.getString(Prefs.KEY_NAME, ""));
         column.addView(name, wrap());
         Button saveName = new Button(this);

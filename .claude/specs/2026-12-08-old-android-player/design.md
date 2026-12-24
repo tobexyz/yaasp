@@ -56,6 +56,8 @@ decoder) for that stream.
 - **mDNS:** the system `NsdManager` is unreliable on 4.4. A server that cannot find the player needs the address entered by hand, or a bundled small mDNS
   library. (Snapcast clients connect to the server: one address.)
 - **Speed:** the X25519 handshake in Java on a slow Dalvik device may take a noticeable moment per connection; the stream itself is cheap. Not measured.
+- **Multidex (4.4):** Dalvik loads only the first dex file. With core library desugaring (needed for `java.time` and friends at minSdk 19) the build is always multidex, so the app
+  class must be a `MultiDexApplication`; without it the first class in `classes2.dex` fails with `NoClassDefFoundError` (found on an emulator, 2026-12-24). A JVM test cannot see this.
 - **Doze (Android 6):** wake lock, Wi-Fi lock and the foreground notification, as in the current service.
 - **UI:** a plain framework `Activity`, no AndroidX (current AndroidX needs API 21). The QR scanner (`zxing-android-embedded`) is not checked for API 19:
   start with pasting the pairing token.

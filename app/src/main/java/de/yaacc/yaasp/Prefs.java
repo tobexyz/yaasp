@@ -109,7 +109,8 @@ final class Prefs {
 
     /** The name of this player for the announcement and the server lists. */
     static String playerName(Context context) {
-        return SendspinSettings.clientName(of(context).getString(KEY_NAME, null));
+        String stored = of(context).getString(KEY_NAME, null);
+        return SendspinSettings.clientName(stored == null || stored.trim().isEmpty() ? Advert.defaultName(android.os.Build.MODEL) : stored);
     }
 
     /** Sets of strings (the pairing records) in the same file. */

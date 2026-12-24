@@ -21,7 +21,14 @@
   The library is the submodule `libs/yaacc-libs` (branch `feat/extract-player-core`); `InboundServer`, `SendspinSelf`, `SendspinServiceType`, `AddressFilter` were copied into it for this.
   `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease` is green (lint: no issues; the release APK with R8 is 276 KB); the CI job `app` builds the
   same and uploads the debug APK. The pure parts (`Advert`, `AddressChoice`, `DeviceCodecs`) have 16 JVM tests, mutation-checked (all mutants killed).
-- [ ] 7. Run on a modern phone first, then on the Android 6 and 4.4 devices (O2, O3, O5); write down the results.
+- [~] 7. Run on a modern phone first, then on the Android 6 and 4.4 devices (O2, O3, O5); write down the results.
+  **Emulator smoke test 2026-12-24** (Android 4.4 x86 image, software emulation, no KVM; not a substitute for the devices): the debug and the R8 release build install and start; the
+  foreground service runs; port 8928 answers the WebSocket upgrade with 101; the mDNS advertisement starts (`announced`); the reference server of the Sendspin rig (`HubRigTest`) played a
+  10 s and a 15 s tone to the app, FLAC only: the platform has no FLAC decoder on this image (`Unable to instantiate a decoder for type 'audio/flac'`), the software decoder took over, no
+  crash. **Found and fixed by it:** Dalvik loads only `classes.dex`; core library desugaring forces `multiDexEnabled true`, AGP splits even the 280 KB release APK in two dex files, and the
+  app died with `NoClassDefFoundError` at the first start. Fix: `androidx.multidex:multidex` and `YaaspApplication extends MultiDexApplication` (needs `android.useAndroidX=true`).
+  Lesson: every release gets this smoke test on a 4.4 image before it is tagged. **Still open (the devices):** sound quality and sync on real hardware, mDNS beside `mdnsd` (O6),
+  decode speed on the slowest device (O7), Android 6 (Doze), the screens on real displays.
 - [~] 8. F-Droid metadata for the player (D4). Done 2026-12-23: `fastlane/metadata/android` (en-US, de-DE, changelog 1), draft recipe `fdroid/de.yaacc.yaasp.yml` with `submodules: true`, notes in `fdroid/README.md`. **Open:** screenshots from a device, the tag, the submission to `fdroiddata` (owner).
 - [~] 9. Freeze rule and porting of fixes between `yaacc-code` and the library (D2); then the migration of YAACC to the library. Rule written 2026-12-23 (D13). **Open:** the migration (after the player runs stably on the devices).
 - [ ] 10. Snapcast module (D3).

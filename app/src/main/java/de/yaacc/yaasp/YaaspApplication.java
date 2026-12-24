@@ -18,12 +18,12 @@
  */
 package de.yaacc.yaasp;
 
-import android.app.Application;
+import androidx.multidex.MultiDexApplication;
 import android.util.Log;
 import de.yaacc.logging.LibLog;
 
-/** The app: connects the log of the library to the system log and sets the defaults of the first start. */
-public final class YaaspApplication extends Application {
+/** The app (a MultiDexApplication: Android 4.4 loads only the first dex file by itself): connects the log of the library to the system log and sets the defaults of the first start. */
+public final class YaaspApplication extends MultiDexApplication {
 
     @Override
     public void onCreate() {

@@ -68,6 +68,12 @@ final class Advert {
         return sb.toString();
     }
 
+    /** The name of a player that has none of its own: {@code yaasp <model of the device>} (a name must tell the devices of a household apart). */
+    static String defaultName(String model) {
+        String m = model == null ? "" : model.trim();
+        return m.isEmpty() ? "yaasp" : "yaasp " + m;
+    }
+
     /** The TXT entries: {@code path}, {@code name} (cut to fit, never inside a character) and, if there is one, {@code yaacc}. */
     static List<String> txt(String path, String name, String yaaccId) {
         List<String> entries = new ArrayList<String>();

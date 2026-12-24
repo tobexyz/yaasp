@@ -12,11 +12,15 @@ android {
         targetSdk 35
         versionCode 1
         versionName '0.1.0'
+        // Core library desugaring needs this switch. Android 4.4 (Dalvik) loads only the first dex file by itself: the Application is a
+        // MultiDexApplication (the library androidx.multidex) that loads the others. The first run on an emulator crashed with NoClassDefFoundError without it.
         multiDexEnabled true
     }
 
     buildTypes {
         release {
+            // -PreleaseDebuggable: a release build that adb run-as can reach, for the smoke test on an emulator (the settings are written by hand)
+            debuggable project.hasProperty('releaseDebuggable')
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -43,8 +47,10 @@ android {
 
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    implementation 'androidx.multidex:multidex:2.0.1' // Android 4.4 loads the second dex file only with it (the one AndroidX library; no UI)
     implementation project(':sendspin')
     implementation project(':multiroom')
     implementation project(':mdns')
     testImplementation 'junit:junit:4.13.2'
 }
+
