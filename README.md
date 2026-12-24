@@ -1,7 +1,8 @@
 # yaasp
 
 Yet another Android Sendspin player: a full-featured Sendspin client (roles `player`, display, colour and visualizer) for old Android devices
-(Android 4.4 and newer, `minSdk 19`).
+(`minSdk 19`). It is meant for Android 4.4 up to 8.0, the devices that are too old for [YAACC](https://github.com/tobexyz/yaacc-code) (Android 8.1 and newer) but still good
+for audio streaming; newer devices use YAACC.
 
 Status: first version in the making (the app builds; not yet run on a device). The plan is in `.claude/specs/2026-12-08-old-android-player/` (requirements, design, decisions, tasks,
 the dependency measurement and the design of the own mDNS).

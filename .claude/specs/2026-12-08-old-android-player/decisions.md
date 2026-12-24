@@ -66,3 +66,11 @@
   `DefaultDecoderFactory`, and the public setters of `SendspinPlayerRuntime`. A port keeps them.
 - **The end of the rule** is the migration: YAACC gets the library as a module (submodule or composite build), its own copies of the packages are deleted, `YaaccLogger` is plugged into `LibLog`, and
   the tests of YAACC that need the app stay where they are. Not before the player has run stably on the devices (task 7).
+
+## D14 The audience of yaasp: Android 4.4 up to 8.0 (2026-12-24)
+
+- **yaasp fills the gap below YAACC.** YAACC needs Android 8.1 (`minSdkVersion 27`); yaasp is for the devices from Android 4.4 (API 19) up to Android 8.0 (API 26) that are too old for YAACC but still
+  good enough for audio streaming. Newer devices use YAACC directly.
+- **Consequences:** work, tests and device runs aim at API 19 to 26. Behaviour that only matters from Android 8.1 up (limits of foreground services at boot, newer permission rules) is not handled here;
+  the app is still installable on newer versions (no `maxSdk`), but nothing is added for them. Decided by the owner 2026-12-24 (the start of the player at boot without the Android 15 fallback).
+- **Test devices:** the 4.4 emulator image (API 19), and the real devices with Android 4.4 and 6 (task 7); an Android 7 or 8.0 run would complete the range.
