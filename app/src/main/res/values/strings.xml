@@ -52,4 +52,23 @@
     <string name="start_with_device">Start the player when the device starts</string>
     <string name="keep_wifi">Keep the Wi-Fi awake</string>
     <string name="keep_wifi_note">Old devices put an idle Wi-Fi to sleep: the server then loses the player and cannot find it again. Keeping it awake uses some battery.</string>
+    <string name="menu_log">Log</string>
+    <string name="menu_about">About</string>
+    <string name="log_title">Log</string>
+    <string name="log_pause">Pause</string>
+    <string name="log_resume">Resume</string>
+    <string name="log_clear">Clear</string>
+    <string name="log_level">Level</string>
+    <string name="log_copy">Copy</string>
+    <string name="log_share">Share</string>
+    <string name="log_empty">Nothing logged at this level yet.</string>
+    <string name="log_error">The log cannot be read: %1$s</string>
+    <string name="log_level_v">Verbose (everything)</string>
+    <string name="log_level_d">Debug</string>
+    <string name="log_level_i">Info</string>
+    <string name="log_level_w">Warnings and errors</string>
+    <string name="log_level_e">Errors only</string>
+    <string name="about_title">About yaasp</string>
+    <string name="about_version">yaasp – yet another Android Sendspin player\nVersion %1$s (%2$d)</string>
+    <string name="about_text">yaasp plays the stream of a Sendspin server on old and new Android devices, in sync with the other players of the server.\n\nCopyright © 2026 Tobias Schoene. yaasp is free software under the GNU General Public License, version 3 or later (https://www.gnu.org/licenses/gpl-3.0.html), without any warranty.\n\nSource code and issues: https://github.com/tobexyz/yaasp\n\nThird-party code: ZXing core (Apache License 2.0) draws the QR codes, AndroidX MultiDex (Apache License 2.0) loads the second dex file on Android 4.4, BouncyCastle (MIT licence) does the cryptography of the pairing.\n\nSendspin is a trademark of the Open Home Foundation. Android is a trademark of Google LLC. yaasp is an independent project and is not affiliated with or endorsed by them.</string>
 </resources>

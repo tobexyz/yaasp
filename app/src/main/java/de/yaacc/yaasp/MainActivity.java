@@ -32,6 +32,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -427,6 +429,29 @@ public final class MainActivity extends Activity {
             }
         });
         parent.addView(box, wrap());
+    }
+
+    private static final int MENU_LOG = 1;
+    private static final int MENU_ABOUT = 2;
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(Menu.NONE, MENU_LOG, 1, R.string.menu_log);
+        menu.add(Menu.NONE, MENU_ABOUT, 2, R.string.menu_about);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == MENU_LOG) {
+            LogActivity.show(this);
+            return true;
+        }
+        if (item.getItemId() == MENU_ABOUT) {
+            AboutDialog.show(this);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void toast(int resource) {

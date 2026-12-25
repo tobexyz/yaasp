@@ -52,4 +52,23 @@
     <string name="start_with_device">Player beim Start des Geräts starten</string>
     <string name="keep_wifi">WLAN wach halten</string>
     <string name="keep_wifi_note">Alte Geräte schicken ein untätiges WLAN schlafen: Der Server verliert dann den Player und findet ihn nicht wieder. Wach halten kostet etwas Akku.</string>
+    <string name="menu_log">Protokoll</string>
+    <string name="menu_about">Über</string>
+    <string name="log_title">Protokoll</string>
+    <string name="log_pause">Anhalten</string>
+    <string name="log_resume">Fortsetzen</string>
+    <string name="log_clear">Leeren</string>
+    <string name="log_level">Stufe</string>
+    <string name="log_copy">Kopieren</string>
+    <string name="log_share">Teilen</string>
+    <string name="log_empty">Auf dieser Stufe wurde noch nichts protokolliert.</string>
+    <string name="log_error">Das Protokoll kann nicht gelesen werden: %1$s</string>
+    <string name="log_level_v">Ausführlich (alles)</string>
+    <string name="log_level_d">Debug</string>
+    <string name="log_level_i">Info</string>
+    <string name="log_level_w">Warnungen und Fehler</string>
+    <string name="log_level_e">Nur Fehler</string>
+    <string name="about_title">Über yaasp</string>
+    <string name="about_version">yaasp – yet another Android Sendspin player\nVersion %1$s (%2$d)</string>
+    <string name="about_text">yaasp spielt den Strom eines Sendspin-Servers auf alten und neuen Android-Geräten, synchron zu den anderen Playern des Servers.\n\nCopyright © 2026 Tobias Schoene. yaasp ist freie Software unter der GNU General Public License, Version 3 oder später (https://www.gnu.org/licenses/gpl-3.0.html), ohne jede Gewährleistung.\n\nQuellcode und Fehlermeldungen: https://github.com/tobexyz/yaasp\n\nCode von Dritten: ZXing core (Apache License 2.0) zeichnet die QR-Codes, AndroidX MultiDex (Apache License 2.0) lädt unter Android 4.4 die zweite Dex-Datei, BouncyCastle (MIT-Lizenz) leistet die Kryptografie der Kopplung.\n\nSendspin ist eine Marke der Open Home Foundation. Android ist eine Marke von Google LLC. yaasp ist ein unabhängiges Projekt und steht in keiner Verbindung zu ihnen und wird von ihnen nicht unterstützt.</string>
 </resources>

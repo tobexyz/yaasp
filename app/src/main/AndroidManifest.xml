@@ -49,6 +49,11 @@
             android:exported="false"
             android:theme="@style/DisplayTheme" />
 
+        <activity
+            android:name=".LogActivity"
+            android:exported="false"
+            android:label="@string/log_title" />
+
         <service
             android:name=".PlayerService"
             android:exported="false"
