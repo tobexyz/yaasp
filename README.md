@@ -13,7 +13,8 @@ the dependency measurement and the design of the own mDNS).
   before Android 5. JVM tests: `./gradlew :mdns:check` (this also checks that no API is used that Android 4.4 does not have).
 
 - `app` — the player: a foreground service that listens on port 8928 and announces the device as `_sendspin._tcp`, one settings screen (name, formats, roles,
-  pairing by token or code), and the display screen (cover, title, colours, visualizer). Plain framework `Activity`, no AndroidX.
+  pairing by token or code), the display screen (cover, title, colours, visualizer), the log (the app's own entries of the system log, like the log of YAACC:
+  pause, clear, level, copy, share) and the about dialog; both are in the menu of the settings screen. Plain framework `Activity`, no AndroidX.
 - `libs/yaacc-libs` — a git submodule: the shared library (`multiroom` and `sendspin`: protocol, crypto, pairing, audio engine, codecs including a software
   FLAC decoder). Clone with `git clone --recurse-submodules`, or run `git submodule update --init`.
 
@@ -26,6 +27,12 @@ export ANDROID_HOME=...   # the Android SDK (platform 35)
 ```
 
 The APK is in `app/build/outputs/apk/debug/`. `minSdk 19`, Java 8 source level with core library desugaring.
+
+## Store listing
+
+`fastlane/metadata/android/<locale>/` holds the texts, the changelogs (named after the `versionCode`) and the images for F-Droid. The icon and the feature graphic are drawn by
+`python3 tools/store-images.py`; the phone screenshots are screenshots of the app (see `fdroid/README.md`). `FastlaneMetadataTest` checks the limits of the store and that
+the draft of the recipe in `fdroid/` names the version of `app/build.gradle`.
 
 Licensed under the GNU General Public License v3.
 

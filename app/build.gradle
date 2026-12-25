@@ -45,6 +45,15 @@ android {
     }
 }
 
+// Some tests read files of the repository (the texts of the app, the fastlane metadata, the draft of the F-Droid recipe, this build file): they are
+// inputs of the test task, so that a change in them runs the tests again instead of "up to date".
+tasks.withType(Test).configureEach {
+    inputs.dir('src/main/res').withPropertyName('appResources')
+    inputs.dir(rootProject.file('fastlane')).withPropertyName('fastlane')
+    inputs.dir(rootProject.file('fdroid')).withPropertyName('fdroid')
+    inputs.file('build.gradle').withPropertyName('buildFile')
+}
+
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     implementation 'androidx.multidex:multidex:2.0.1' // Android 4.4 loads the second dex file only with it (the one AndroidX library; no UI)
