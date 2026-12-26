@@ -1,0 +1,81 @@
+name: Release APK
+
+# When a release is published on GitHub, this builds the release APK from the tag of that release, signs it with the key of the project
+# (the same key as YAACC) and attaches it (and its SHA-256 checksum) to the release.
+#
+# Secrets to set once (Settings > Secrets and variables > Actions > Repository secrets), the same values as in the repository of YAACC:
+#   SIGNING_KEYSTORE_BASE64    the keystore file, as one line of base64 (base64 -w0 yaacc.jks)
+#   SIGNING_KEYSTORE_PASSWORD  the password of the keystore
+#   SIGNING_KEY_ALIAS          the alias of the key in the keystore
+#   SIGNING_KEY_PASSWORD       the password of the key (the same as the keystore's for a PKCS12 keystore)
+#
+# The tag must be v<versionName of app/build.gradle>, for example v0.1.0. Run it by hand (Actions > Release APK > Run workflow, with the tag
+# of an existing release) to build and attach the APK again, for example when a run failed. An asset with the same name is replaced.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag of the existing release to build and attach the APK to'
+        required: true
+        type: string
+
+permissions:
+  contents: write # attach the APK to the release
+
+concurrency:
+  group: release-apk-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  release-apk:
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - name: Checkout the tag of the release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          submodules: true # the shared library (libs/yaacc-libs)
+
+      - name: The tag names the version of the build
+        run: |
+          set -euo pipefail
+          name="$(sed -n "s/^ *versionName '\(.*\)'.*/\1/p" app/build.gradle)"
+          if [ "${TAG}" != "v${name}" ]; then
+            echo "::error::The tag is ${TAG}, but app/build.gradle has versionName ${name} (expected the tag v${name})."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and build the release APK (unsigned)
+        run: ./gradlew :app:testDebugUnitTest :app:assembleRelease --no-daemon
+
+      - name: Align and sign the APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          out="yaasp-${TAG}.apk"
+          tools/sign-release.sh app/build/outputs/apk/release/app-release-unsigned.apk "${out}"
+          sha256sum "${out}" > "${out}.sha256"
+          cat "${out}.sha256"
+          echo "APK=${out}" >> "${GITHUB_ENV}"
+
+      - name: Attach the APK to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${TAG}" "${APK}" "${APK}.sha256" --clobber --repo "${{ github.repository }}"

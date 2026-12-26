@@ -10,7 +10,7 @@ android {
         applicationId 'de.yaacc.yaasp'
         minSdk 19
         targetSdk 35
-        versionCode 1
+        versionCode 100
         versionName '0.1.0'
         // Core library desugaring needs this switch. Android 4.4 (Dalvik) loads only the first dex file by itself: the Application is a
         // MultiDexApplication (the library androidx.multidex) that loads the others. The first run on an emulator crashed with NoClassDefFoundError without it.
@@ -32,6 +32,13 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
         coreLibraryDesugaringEnabled true
+    }
+
+    packaging {
+        resources {
+            // the metadata of the multi-release jar of BouncyCastle: no use on Android, and the JAR signature (v1) cannot protect files in META-INF (apksigner warns)
+            excludes += ['META-INF/versions/**']
+        }
     }
 
     lint {

@@ -28,6 +28,16 @@ export ANDROID_HOME=...   # the Android SDK (platform 35)
 
 The APK is in `app/build/outputs/apk/debug/`. `minSdk 19`, Java 8 source level with core library desugaring.
 
+## Release
+
+The version code follows the schema of YAACC: `versionCode = major * 10000 + minor * 100 + patch` (0.1.0 is 100, 1.2.3 is 10203); `FastlaneMetadataTest` checks it.
+To release: raise `versionName` and `versionCode` in `app/build.gradle`, add `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` and change the versions in
+`fdroid/de.yaacc.yaasp.yml` (the test checks all of this), then tag `v<versionName>` and publish a release on GitHub. The workflow `release.yml` runs the tests, builds the release
+APK, signs it with the key of YAACC and attaches `yaasp-v<versionName>.apk` and its checksum to the release. The key is not in the repository: the four repository secrets
+`SIGNING_KEYSTORE_BASE64`, `SIGNING_KEYSTORE_PASSWORD`, `SIGNING_KEY_ALIAS` and `SIGNING_KEY_PASSWORD` must have the same values as in `yaacc-code`.
+`tools/sign-release.sh` does the signing and refuses an APK without the v1 and v2 signature (Android 4.4 needs v1).
+F-Droid builds and signs the app itself; the APK of the GitHub release is for installing by hand.
+
 ## Store listing
 
 `fastlane/metadata/android/<locale>/` holds the texts, the changelogs (named after the `versionCode`) and the images for F-Droid. The icon and the feature graphic are drawn by

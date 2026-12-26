@@ -160,6 +160,15 @@ public class FastlaneMetadataTest {
         assertTrue(recipe, recipe.contains("CurrentVersionCode: " + code + "\n"));
     }
 
+    /** The schema of YAACC: 6.1.0 is 60100, 4.3.1 is 40301 (major * 10000 + minor * 100 + patch), so the changelogs are named alike. */
+    @Test
+    public void theVersionCodeFollowsTheSchemaOfYaacc() throws Exception {
+        Matcher m = Pattern.compile("(\\d+)\\.(\\d+)\\.(\\d+)").matcher(gradle("versionName"));
+        assertTrue(m.matches());
+        int expected = Integer.parseInt(m.group(1)) * 10000 + Integer.parseInt(m.group(2)) * 100 + Integer.parseInt(m.group(3));
+        assertEquals(expected, Integer.parseInt(gradle("versionCode")));
+    }
+
     @Test
     public void theRecipeNamesThePackageOfTheBuild() throws Exception {
         assertEquals("de.yaacc.yaasp", gradle("applicationId"));

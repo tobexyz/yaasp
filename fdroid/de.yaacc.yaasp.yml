@@ -14,7 +14,7 @@ Repo: https://github.com/tobexyz/yaasp.git
 
 Builds:
   - versionName: 0.1.0
-    versionCode: 1
+    versionCode: 100
     commit: v0.1.0
     submodules: true
     subdir: app
@@ -24,4 +24,4 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 CurrentVersion: 0.1.0
-CurrentVersionCode: 1
+CurrentVersionCode: 100
