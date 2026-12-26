@@ -18,12 +18,40 @@ rootProject.name = 'yaasp'
 
 // mdns is pure Java and builds anywhere; the app and the shared library need the Android SDK (ANDROID_HOME or local.properties).
 include 'mdns'
-// The pure Java module builds without the submodule (CI does that); everything else, and an IDE sync, needs it. Without this check Gradle
-// only says "No variants exist" for :sendspin and :multiroom.
+// The pure Java module builds without the submodule (CI does that); everything else, and an IDE sync, needs it.
 boolean onlyMdns = !gradle.startParameter.taskNames.isEmpty() && gradle.startParameter.taskNames.every { it.startsWith(':mdns:') || it.startsWith('mdns:') }
-if (!onlyMdns && !file('libs/yaacc-libs/sendspin/build.gradle').exists()) {
-    throw new GradleException("The shared library is missing: libs/yaacc-libs is empty. Run 'git submodule update --init' " +
-            "(or clone with 'git clone --recurse-submodules') and build again.")
+def libraryBuildFile = file('libs/yaacc-libs/sendspin/build.gradle')
+def git = { String... args ->
+    def process = new ProcessBuilder(['git'] + args.toList()).directory(rootDir).redirectErrorStream(true).start()
+    String output = process.inputStream.text
+    [exit: process.waitFor(), output: output]
+}
+if (!onlyMdns && !libraryBuildFile.exists() && file('.git').exists()) {
+    // a plain "git clone" followed by "./gradlew build" must work: fetch the shared library (a git submodule) when it is missing
+    println "The shared library (libs/yaacc-libs) is missing: running 'git submodule update --init libs/yaacc-libs' ..."
+    try {
+        def result = git('submodule', 'update', '--init', '--', 'libs/yaacc-libs')
+        println result.output.trim()
+    } catch (IOException e) {
+        println "git could not be run: ${e.message}"
+    }
+}
+if (!onlyMdns && !libraryBuildFile.exists()) {
+    throw new GradleException("The shared library is missing: libs/yaacc-libs is empty and could not be fetched. Run " +
+            "'git submodule update --init' (or clone with 'git clone --recurse-submodules') and build again. " +
+            "A source archive without the .git folder does not contain the library.")
+}
+if (!onlyMdns && file('.git').exists()) {
+    // the checkout of the library is not the commit this version names (after a pull, or a change made on purpose): say so, but do not touch it
+    try {
+        def status = git('submodule', 'status', '--', 'libs/yaacc-libs').output.trim()
+        if (status.startsWith('+')) {
+            println "NOTE: libs/yaacc-libs is not at the commit this version names (git submodule status shows '+'). " +
+                    "Run 'git submodule update' to get it, unless you are working in the library."
+        }
+    } catch (IOException e) {
+        // no git: nothing to compare
+    }
 }
 include ':app', ':multiroom', ':sendspin'
 // the shared library comes as a git submodule (D4: sources only, so that F-Droid builds it from source): git submodule update --init

@@ -16,12 +16,12 @@ the dependency measurement and the design of the own mDNS).
   pairing by token or code), the display screen (cover, title, colours, visualizer), the log (the app's own entries of the system log, like the log of YAACC:
   pause, clear, level, copy, share) and the about dialog; both are in the menu of the settings screen. Plain framework `Activity`, no AndroidX.
 - `libs/yaacc-libs` — a git submodule: the shared library (`multiroom` and `sendspin`: protocol, crypto, pairing, audio engine, codecs including a software
-  FLAC decoder). Clone with `git clone --recurse-submodules`, or run `git submodule update --init`.
+  FLAC decoder). A plain `git clone` is enough: the first Gradle build (or the sync of the IDE) runs `git submodule update --init` itself when the folder is empty
+  (`settings.gradle`). If the checkout is not at the commit this version names, the build says so and leaves it alone.
 
 ## Build
 
 ```
-git submodule update --init
 export ANDROID_HOME=...   # the Android SDK (platform 35)
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
