@@ -2,7 +2,8 @@
 """Draws the icon (512x512) and the feature graphic (1024x500) of the store listing into fastlane/metadata/android/<locale>/images/.
 
 The icon is the launcher icon of the app (app/src/main/res/mipmap-*/ic_launcher.png) drawn again at 512 pixels, because the launcher icon
-has only 192 pixels. If the launcher icon changes, change the constants in icon() and run this again:
+has only 192 pixels. It is an own, simple drawing (a rounded square, a play triangle and two sound arcs); no logo of any project is used.
+If the launcher icon changes, change the constants in icon() and run this again:
 
     python3 tools/store-images.py
 
@@ -16,10 +17,9 @@ METADATA = os.path.join(ROOT, "fastlane", "metadata", "android")
 NAVY = (31, 58, 95, 255)
 WHITE = (245, 245, 245, 255)
 BLUE = (120, 190, 255, 255)
-TAGLINES = {
-    "en-US": "Sendspin player for old and new Android devices",
-    "de-DE": "Sendspin-Player für alte und neue Android-Geräte",
-}
+# one English tagline for every locale: the graphic is not translated (the texts of the store listing are)
+TAGLINE = "Sendspin player for old and new Android devices"
+LOCALES = ("en-US", "de-DE")
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SUPER = 4  # drawn four times bigger and scaled down: smooth edges
@@ -60,11 +60,11 @@ def feature_graphic(tagline):
 
 
 def main():
-    for locale, tagline in TAGLINES.items():
+    for locale in LOCALES:
         folder = os.path.join(METADATA, locale, "images")
         os.makedirs(folder, exist_ok=True)
         icon(512).save(os.path.join(folder, "icon.png"), optimize=True)
-        feature_graphic(tagline).save(os.path.join(folder, "featureGraphic.png"), optimize=True)
+        feature_graphic(TAGLINE).save(os.path.join(folder, "featureGraphic.png"), optimize=True)
         print("written", folder)
 
 
