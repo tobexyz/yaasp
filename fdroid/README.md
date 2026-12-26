@@ -24,6 +24,6 @@ when (an issue or a merge request in `fdroiddata`).
 ## Before the recipe is submitted
 
 - an initial version exists and has run on a device (task 7 of the spec);
-- the release tag `v0.1.0` exists (the owner pushes tags; the recipe builds the commit `v0.1.0`); version code 100 follows the schema of YAACC (see the README);
+- the release tag `v1.0.0` exists (the owner pushes tags; the recipe builds the commit `v1.0.0`); version code 10000 follows the schema of YAACC (see the README);
 - a build of the unsigned release APK from a clean clone with `git submodule update --init` works (the CI job `app` does it);
 - run `fdroid lint` and `fdroid build` of the F-Droid server tools on the recipe (not possible in the sandbox this was written in: the F-Droid server tools were not available).

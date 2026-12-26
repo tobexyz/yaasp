@@ -9,7 +9,7 @@ name: Release APK
 #   SIGNING_KEY_ALIAS          the alias of the key in the keystore
 #   SIGNING_KEY_PASSWORD       the password of the key (the same as the keystore's for a PKCS12 keystore)
 #
-# The tag must be v<versionName of app/build.gradle>, for example v0.1.0. Run it by hand (Actions > Release APK > Run workflow, with the tag
+# The tag must be v<versionName of app/build.gradle>, for example v1.0.0. Run it by hand (Actions > Release APK > Run workflow, with the tag
 # of an existing release) to build and attach the APK again, for example when a run failed. An asset with the same name is replaced.
 
 on:

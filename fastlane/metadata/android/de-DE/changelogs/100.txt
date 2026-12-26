@@ -1,1 +1,0 @@
-Erste Version: Player-Dienst, eigene mDNS-Anmeldung, Einstellungen mit Token- und Code-Kopplung, Anzeige.
